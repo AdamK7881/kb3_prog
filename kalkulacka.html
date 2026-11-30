@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kalkulača</title>
+</head>
+<body>
+    <h1>kalkulača</h1>
+    <div id="vysledek"></div>
+ 
+    <script>
+        let cislo1 = Number(prompt("Zadej číslo :"));
+        let znamenko = (prompt("Zadej znamenku + - * / :"));
+        let cislo2 = Number(prompt("Zadej číslo :"));
+        let vystup;
+ 
+        if (znamenko=="+")
+            vystup = cislo1 + cislo2;
+ 
+        if (znamenko=="-")
+            vystup = cislo1 - cislo2;
+ 
+        if (znamenko=="*")
+            vystup = cislo1 * cislo2;
+           
+        if (znamenko=="/")
+            vystup = cislo1 / cislo2;
+ 
+        document.getElementById("vysledek").innerHTML
+            = "vysledek:" + vystup;
+
+
+ 
+    </script>
+</body>
+</html>
+ 
