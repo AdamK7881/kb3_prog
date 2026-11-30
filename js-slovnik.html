@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript slovník</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #f4f6f8;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 230px;
+    overflow-y: auto;
+    background: #ffffff;
+    border-right: 1px solid #dde1e6;
+    padding: 20px 16px;
+  }
+  nav h2 { font-size: 18px; margin: 0 0 12px; }
+  nav a {
+    display: block;
+    color: #1f2328;
+    text-decoration: none;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  nav a:hover { background: #e8f0fb; color: #0b5cad; }
+  nav .sep { border-top: 1px solid #dde1e6; margin: 10px 0; }
+  main {
+    margin-left: 230px;
+    padding: 24px 32px 80px;
+    max-width: 900px;
+  }
+  h1 { margin-top: 0; }
+  h2.chapter {
+    margin-top: 48px;
+    padding-bottom: 6px;
+    border-bottom: 3px solid #0b5cad;
+  }
+  .item {
+    background: #ffffff;
+    border: 1px solid #dde1e6;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin: 14px 0;
+  }
+  .item h3 {
+    margin: 0 0 8px;
+    font-family: Consolas, "Courier New", monospace;
+    color: #0b5cad;
+    font-size: 19px;
+  }
+  .item p { margin: 10px 0 0; }
+  pre {
+    background: #1e1e2e;
+    color: #e8e8e8;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  pre code { font-family: Consolas, "Courier New", monospace; }
+  p code, li code {
+    background: #e9edf1;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+  }
+  .advanced { color: #8a4b00; border-bottom-color: #e08a00 !important; }
+  .errors { color: #b42318; border-bottom-color: #d92d20 !important; }
+  .tip {
+    background: #eef6ff;
+    border-left: 4px solid #0b5cad;
+    padding: 10px 14px;
+    border-radius: 6px;
+  }
+  @media (max-width: 800px) {
+    nav { position: static; width: auto; border-right: none; border-bottom: 1px solid #dde1e6; }
+    main { margin-left: 0; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>📘 JS slovník</h2>
+  <a href="#zaklad">1. Kde psát JS</a>
+  <a href="#vypisy">2. Výpisy a vstup</a>
+  <a href="#promenne">3. Proměnné</a>
+  <a href="#typy">4. Datové typy</a>
+  <a href="#operatory">5. Operátory</a>
+  <a href="#podminky">6. Podmínky</a>
+  <a href="#cykly">7. Cykly</a>
+  <a href="#funkce">8. Funkce</a>
+  <a href="#pole">9. Pole</a>
+  <a href="#stringy">10. Texty (stringy)</a>
+  <a href="#cisla">11. Čísla a Math</a>
+  <a href="#objekty">12. Objekty</a>
+  <a href="#dom">13. DOM (práce s HTML)</a>
+  <a href="#udalosti">14. Události</a>
+  <div class="sep"></div>
+  <a href="#pokrocile">15. Pokročilé</a>
+  <a href="#chyby">16. Chybové hlášky</a>
+</nav>
+
+<main>
+<h1>JavaScript slovník</h1>
+<p class="tip">Tip: když hledáš konkrétní příkaz, zmáčkni <code>Ctrl + F</code> a napiš ho.<br>
+Výsledky z <code>console.log()</code> uvidíš v prohlížeči přes <code>F12</code> → záložka <b>Console</b>.</p>
+
+<!-- ===================== 1 ===================== -->
+<h2 class="chapter" id="zaklad">1. Kde psát JS</h2>
+
+<div class="item">
+  <h3>&lt;script&gt;</h3>
+<pre><code>&lt;body&gt;
+  &lt;h1&gt;Ahoj&lt;/h1&gt;
+
+  &lt;script&gt;
+    console.log("Ahoj z JS");
+  &lt;/script&gt;
+&lt;/body&gt;</code></pre>
+  <p>JavaScript píšeš do tagu <code>&lt;script&gt;</code>. Dávej ho <b>na konec</b> <code>&lt;body&gt;</code>, aby už existovaly všechny HTML prvky, se kterými chceš pracovat.</p>
+</div>
+
+<div class="item">
+  <h3>&lt;script src="..."&gt;</h3>
+<pre><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+  <p>Načte JS z jiného souboru (<code>script.js</code>). Je to přehlednější než psát všechno do HTML. Do souboru <code>script.js</code> už <code>&lt;script&gt;</code> nepíšeš, jen samotný kód.</p>
+</div>
+
+<div class="item">
+  <h3>// komentář</h3>
+<pre><code>// tohle je jednořádkový komentář
+
+/* tohle je
+   víceřádkový komentář */</code></pre>
+  <p>Komentáře prohlížeč ignoruje. Slouží jako poznámky pro tebe.</p>
+</div>
+
+<div class="item">
+  <h3>; (středník)</h3>
+<pre><code>let a = 5;
+console.log(a);</code></pre>
+  <p>Středník ukončuje příkaz. JS ho často domyslí sám, ale je lepší ho psát.</p>
+</div>
+
+<!-- ===================== 2 ===================== -->
+<h2 class="chapter" id="vypisy">2. Výpisy a vstup</h2>
+
+<div class="item">
+  <h3>console.log()</h3>
+<pre><code>console.log("Ahoj");      // Ahoj
+console.log(5 + 3);       // 8
+console.log("Věk:", 17);  // Věk: 17</code></pre>
+  <p>Vypíše cokoliv do konzole (F12 → Console). Nejlepší nástroj na kontrolu, co se v kódu děje.</p>
+</div>
+
+<div class="item">
+  <h3>alert()</h3>
+<pre><code>alert("Uloženo!");</code></pre>
+  <p>Vyskočí okno se zprávou a tlačítkem OK.</p>
+</div>
+
+<div class="item">
+  <h3>prompt()</h3>
+<pre><code>let jmeno = prompt("Jak se jmenuješ?");
+console.log("Ahoj " + jmeno);</code></pre>
+  <p>Vyskočí okno s políčkem na psaní. Vrátí to, co uživatel napsal, <b>vždy jako text</b> (string). Když dá Zrušit, vrátí <code>null</code>.</p>
+</div>
+
+<div class="item">
+  <h3>confirm()</h3>
+<pre><code>let ok = confirm("Opravdu smazat?");
+console.log(ok); // true nebo false</code></pre>
+  <p>Okno s tlačítky OK / Zrušit. Vrátí <code>true</code> (OK) nebo <code>false</code> (Zrušit).</p>
+</div>
+
+<!-- ===================== 3 ===================== -->
+<h2 class="chapter" id="promenne">3. Proměnné</h2>
+
+<div class="item">
+  <h3>let</h3>
+<pre><code>let skore = 0;
+skore = 10;          // můžu změnit
+console.log(skore);  // 10</code></pre>
+  <p>Vytvoří proměnnou, kterou můžeš později <b>měnit</b>.</p>
+</div>
+
+<div class="item">
+  <h3>const</h3>
+<pre><code>const PI = 3.14;
+PI = 5; // CHYBA – const nejde změnit</code></pre>
+  <p>Vytvoří proměnnou, kterou <b>nejde přepsat</b>. Používej ji pro věci, co se nemění. Pravidlo: piš <code>const</code>, a když potřebuješ hodnotu měnit, dej <code>let</code>.</p>
+</div>
+
+<div class="item">
+  <h3>var</h3>
+<pre><code>var stara = "nepoužívat";</code></pre>
+  <p>Starý způsob vytváření proměnných. Funguje, ale má divné chování. Místo něj používej <code>let</code> a <code>const</code>.</p>
+</div>
+
+<div class="item">
+  <h3>pojmenování proměnných</h3>
+<pre><code>let mojeJmeno = "Adam";   // ✔ camelCase
+let vek2 = 17;            // ✔ číslo může být uvnitř
+let 2vek = 17;            // ✖ nesmí začínat číslem
+let moje jmeno = "x";     // ✖ nesmí obsahovat mezeru</code></pre>
+  <p>Názvy píšeš ve stylu <b>camelCase</b> (první slovo malým, další začínají velkým). JS rozlišuje velká a malá písmena: <code>jmeno</code> a <code>Jmeno</code> jsou dvě různé proměnné.</p>
+</div>
+
+<!-- ===================== 4 ===================== -->
+<h2 class="chapter" id="typy">4. Datové typy</h2>
+
+<div class="item">
+  <h3>string (text)</h3>
+<pre><code>let a = "Ahoj";
+let b = 'Ahoj';
+let c = `Ahoj`;</code></pre>
+  <p>Text. Píše se do uvozovek <code>" "</code>, <code>' '</code> nebo zpětných <code>` `</code>. Všechny tři fungují stejně (zpětné umí navíc vkládat proměnné, viz kapitola Stringy).</p>
+</div>
+
+<div class="item">
+  <h3>number (číslo)</h3>
+<pre><code>let cele = 42;
+let desetinne = 3.5;   // tečka, ne čárka!
+let zaporne = -10;</code></pre>
+  <p>Celá i desetinná čísla jsou jeden typ <code>number</code>. Desetinná čísla se píšou s <b>tečkou</b>.</p>
+</div>
+
+<div class="item">
+  <h3>boolean (pravda/nepravda)</h3>
+<pre><code>let jePrihlasen = true;
+let jeKonec = false;</code></pre>
+  <p>Jen dvě hodnoty: <code>true</code> (pravda) nebo <code>false</code> (nepravda). Používá se hlavně v podmínkách.</p>
+</div>
+
+<div class="item">
+  <h3>undefined</h3>
+<pre><code>let x;
+console.log(x); // undefined</code></pre>
+  <p>Proměnná existuje, ale zatím nemá žádnou hodnotu.</p>
+</div>
+
+<div class="item">
+  <h3>null</h3>
+<pre><code>let vybranyHrac = null;</code></pre>
+  <p>„Prázdno“ nastavené <b>schválně</b>. Říkáš tím: „zatím tu nic není“.</p>
+</div>
+
+<div class="item">
+  <h3>array (pole)</h3>
+<pre><code>let ovoce = ["jablko", "banán", "hruška"];</code></pre>
+  <p>Seznam více hodnot v hranatých závorkách. Víc v kapitole Pole.</p>
+</div>
+
+<div class="item">
+  <h3>object (objekt)</h3>
+<pre><code>let hrac = { jmeno: "Adam", hp: 100 };</code></pre>
+  <p>Skupina hodnot s názvy (klíč: hodnota) ve složených závorkách. Víc v kapitole Objekty.</p>
+</div>
+
+<div class="item">
+  <h3>NaN</h3>
+<pre><code>console.log("ahoj" * 2); // NaN</code></pre>
+  <p>„Not a Number“ – výsledek matematiky, která nedává smysl. Paradoxně je to typ <code>number</code>.</p>
+</div>
+
+<div class="item">
+  <h3>typeof</h3>
+<pre><code>typeof "ahoj"   // "string"
+typeof 5        // "number"
+typeof true     // "boolean"
+typeof x        // "undefined"
+typeof [1, 2]   // "object"  (pole je taky objekt)
+typeof {a: 1}   // "object"</code></pre>
+  <p>Zjistí, jakého typu je hodnota. Hodí se, když nevíš, co v proměnné je.</p>
+</div>
+
+<!-- ===================== 5 ===================== -->
+<h2 class="chapter" id="operatory">5. Operátory</h2>
+
+<div class="item">
+  <h3>+ - * / %</h3>
+<pre><code>10 + 3   // 13
+10 - 3   // 7
+10 * 3   // 30
+10 / 3   // 3.333...
+10 % 3   // 1  (zbytek po dělení)</code></pre>
+  <p>Základní matika. <code>%</code> vrací zbytek po dělení. Hodí se třeba na sudé/liché: <code>x % 2 === 0</code> znamená sudé číslo.</p>
+</div>
+
+<div class="item">
+  <h3>**</h3>
+<pre><code>2 ** 3   // 8  (2 na třetí)</code></pre>
+  <p>Mocnina.</p>
+</div>
+
+<div class="item">
+  <h3>+ u textu</h3>
+<pre><code>"Ahoj " + "Adame"   // "Ahoj Adame"
+"5" + 2             // "52"  (pozor!)
+5 + 2               // 7</code></pre>
+  <p>U textu <code>+</code> spojuje. Když je jedna strana text, výsledek je taky text, i kdyby to byla čísla.</p>
+</div>
+
+<div class="item">
+  <h3>++ --</h3>
+<pre><code>let i = 5;
+i++;   // i je 6
+i--;   // i je 5</code></pre>
+  <p>Zvýší nebo sníží číslo o 1.</p>
+</div>
+
+<div class="item">
+  <h3>= += -= *= /=</h3>
+<pre><code>let x = 10;  // přiřazení
+x += 5;      // x = x + 5  → 15
+x -= 3;      // x = x - 3  → 12
+x *= 2;      // x = x * 2  → 24
+x /= 4;      // x = x / 4  → 6</code></pre>
+  <p>Zkratky pro změnu hodnoty proměnné. Jedno <code>=</code> znamená <b>přiřazení</b>, ne porovnání.</p>
+</div>
+
+<div class="item">
+  <h3>=== !==</h3>
+<pre><code>5 === 5     // true
+5 === "5"   // false (jiný typ)
+5 !== 3     // true</code></pre>
+  <p><b>Přísné porovnání</b> – kontroluje hodnotu i typ. <code>===</code> = je stejné, <code>!==</code> = není stejné. Používej hlavně tohle.</p>
+</div>
+
+<div class="item">
+  <h3>== !=</h3>
+<pre><code>5 == "5"    // true (převede typ)
+0 == false  // true</code></pre>
+  <p>Volné porovnání – před porovnáním převádí typy. Může dělat nečekané věci, proto radši <code>===</code>.</p>
+</div>
+
+<div class="item">
+  <h3>&gt; &lt; &gt;= &lt;=</h3>
+<pre><code>10 &gt; 5    // true  (větší)
+10 &lt; 5    // false (menší)
+5 &gt;= 5    // true  (větší nebo rovno)
+4 &lt;= 3    // false (menší nebo rovno)</code></pre>
+  <p>Porovnání velikosti. Výsledek je vždy <code>true</code> nebo <code>false</code>.</p>
+</div>
+
+<div class="item">
+  <h3>&amp;&amp; (a zároveň)</h3>
+<pre><code>let vek = 18;
+let maRidicak = true;
+vek &gt;= 18 &amp;&amp; maRidicak   // true</code></pre>
+  <p>Pravda jen když platí <b>obě</b> strany.</p>
+</div>
+
+<div class="item">
+  <h3>|| (nebo)</h3>
+<pre><code>let den = "sobota";
+den === "sobota" || den === "neděle"   // true</code></pre>
+  <p>Pravda když platí <b>aspoň jedna</b> strana.</p>
+</div>
+
+<div class="item">
+  <h3>! (ne)</h3>
+<pre><code>!true    // false
+!false   // true</code></pre>
+  <p>Otočí <code>true</code> na <code>false</code> a naopak.</p>
+</div>
+
+<!-- ===================== 6 ===================== -->
+<h2 class="chapter" id="podminky">6. Podmínky</h2>
+
+<div class="item">
+  <h3>if</h3>
+<pre><code>let vek = 17;
+
+if (vek &gt;= 18) {
+  console.log("Jsi plnoletý");
+}</code></pre>
+  <p>Kód v <code>{ }</code> se provede <b>jen když je podmínka pravdivá</b>. Podmínka je vždy v kulatých závorkách.</p>
+</div>
+
+<div class="item">
+  <h3>else</h3>
+<pre><code>if (vek &gt;= 18) {
+  console.log("Jsi plnoletý");
+} else {
+  console.log("Ještě ne");
+}</code></pre>
+  <p>Provede se, když podmínka v <code>if</code> <b>neplatí</b>. Píše se hned za <code>if</code>.</p>
+</div>
+
+<div class="item">
+  <h3>else if</h3>
+<pre><code>let znamka = 2;
+
+if (znamka === 1) {
+  console.log("Výborně");
+} else if (znamka === 2) {
+  console.log("Chvalitebně");
+} else if (znamka === 3) {
+  console.log("Dobře");
+} else {
+  console.log("Nic moc");
+}</code></pre>
+  <p>Další podmínka, když ta předchozí neplatila. Můžeš jich dát kolik chceš. V JS se píše <code>else if</code> (v Pythonu je to <code>elif</code>). Provede se jen <b>první</b> pravdivá větev.</p>
+</div>
+
+<div class="item">
+  <h3>? : (ternární operátor)</h3>
+<pre><code>let vek = 20;
+let text = vek &gt;= 18 ? "dospělý" : "dítě";
+console.log(text); // dospělý</code></pre>
+  <p>Krátké if/else na jeden řádek: <code>podmínka ? kdyžAno : kdyžNe</code>.</p>
+</div>
+
+<div class="item">
+  <h3>switch</h3>
+<pre><code>let den = "po";
+
+switch (den) {
+  case "po":
+    console.log("Pondělí");
+    break;
+  case "út":
+    console.log("Úterý");
+    break;
+  default:
+    console.log("Jiný den");
+}</code></pre>
+  <p>Porovná jednu hodnotu s více možnostmi. Za každým <code>case</code> dej <code>break</code>, jinak pokračuje do dalšího. <code>default</code> se provede, když nic nesedí (jako <code>else</code>).</p>
+</div>
+
+<!-- ===================== 7 ===================== -->
+<h2 class="chapter" id="cykly">7. Cykly</h2>
+
+<div class="item">
+  <h3>for</h3>
+<pre><code>for (let i = 0; i &lt; 5; i++) {
+  console.log(i);
+}
+// 0 1 2 3 4</code></pre>
+  <p>Opakuje kód daný počet krát. Tři části: <b>start</b> (<code>let i = 0</code>), <b>podmínka</b> (<code>i &lt; 5</code>), <b>krok</b> (<code>i++</code>).</p>
+</div>
+
+<div class="item">
+  <h3>while</h3>
+<pre><code>let hp = 3;
+
+while (hp &gt; 0) {
+  console.log("HP:", hp);
+  hp--;
+}</code></pre>
+  <p>Opakuje, <b>dokud platí</b> podmínka. Nezapomeň uvnitř něco měnit, jinak se zasekne navždy (nekonečný cyklus).</p>
+</div>
+
+<div class="item">
+  <h3>do...while</h3>
+<pre><code>let i = 10;
+
+do {
+  console.log(i);
+  i++;
+} while (i &lt; 5);
+// vypíše 10 (jednou proběhne vždy)</code></pre>
+  <p>Jako <code>while</code>, ale proběhne <b>vždy aspoň jednou</b>, protože podmínku kontroluje až na konci.</p>
+</div>
+
+<div class="item">
+  <h3>for...of</h3>
+<pre><code>let ovoce = ["jablko", "banán", "hruška"];
+
+for (let kus of ovoce) {
+  console.log(kus);
+}</code></pre>
+  <p>Projde všechny prvky <b>pole</b> (nebo písmena textu) jeden po druhém. Nejjednodušší způsob, jak projít pole.</p>
+</div>
+
+<div class="item">
+  <h3>for...in</h3>
+<pre><code>let hrac = { jmeno: "Adam", hp: 100 };
+
+for (let klic in hrac) {
+  console.log(klic, hrac[klic]);
+}
+// jmeno Adam
+// hp 100</code></pre>
+  <p>Projde všechny <b>klíče objektu</b>.</p>
+</div>
+
+<div class="item">
+  <h3>break</h3>
+<pre><code>for (let i = 0; i &lt; 10; i++) {
+  if (i === 3) break;
+  console.log(i);
+}
+// 0 1 2</code></pre>
+  <p>Okamžitě <b>ukončí</b> celý cyklus.</p>
+</div>
+
+<div class="item">
+  <h3>continue</h3>
+<pre><code>for (let i = 0; i &lt; 5; i++) {
+  if (i === 2) continue;
+  console.log(i);
+}
+// 0 1 3 4</code></pre>
+  <p>Přeskočí <b>jen aktuální</b> kolo a pokračuje dalším.</p>
+</div>
+
+<!-- ===================== 8 ===================== -->
+<h2 class="chapter" id="funkce">8. Funkce</h2>
+
+<div class="item">
+  <h3>function</h3>
+<pre><code>function pozdrav() {
+  console.log("Ahoj!");
+}
+
+pozdrav(); // zavolání → Ahoj!</code></pre>
+  <p>Funkce je pojmenovaný kus kódu, který můžeš spouštět opakovaně. Nejdřív ji <b>vytvoříš</b>, pak ji <b>zavoláš</b> jménem se závorkami <code>()</code>.</p>
+</div>
+
+<div class="item">
+  <h3>parametry</h3>
+<pre><code>function pozdrav(jmeno) {
+  console.log("Ahoj " + jmeno);
+}
+
+pozdrav("Adam");  // Ahoj Adam
+pozdrav("Ája");   // Ahoj Ája</code></pre>
+  <p>Parametry jsou hodnoty, které funkci pošleš. Víc parametrů oddělíš čárkou: <code>function secti(a, b)</code>.</p>
+</div>
+
+<div class="item">
+  <h3>return</h3>
+<pre><code>function secti(a, b) {
+  return a + b;
+}
+
+let vysledek = secti(3, 4);
+console.log(vysledek); // 7</code></pre>
+  <p><code>return</code> vrátí výsledek ven z funkce, takže si ho můžeš uložit. Kód za <code>return</code> se už neprovede.</p>
+</div>
+
+<div class="item">
+  <h3>výchozí hodnota parametru</h3>
+<pre><code>function pozdrav(jmeno = "neznámý") {
+  console.log("Ahoj " + jmeno);
+}
+
+pozdrav();        // Ahoj neznámý
+pozdrav("Adam");  // Ahoj Adam</code></pre>
+  <p>Když parametr nepošleš, použije se výchozí hodnota.</p>
+</div>
+
+<div class="item">
+  <h3>=&gt; (arrow funkce)</h3>
+<pre><code>const secti = (a, b) =&gt; {
+  return a + b;
+};
+
+// zkrácená verze na jeden řádek:
+const krat2 = (x) =&gt; x * 2;
+
+console.log(krat2(5)); // 10</code></pre>
+  <p>Kratší zápis funkce. Když je uvnitř jen jeden výraz, můžeš vynechat <code>{ }</code> i <code>return</code>. Často se používá u <code>map</code>, <code>filter</code> a událostí.</p>
+</div>
+
+<div class="item">
+  <h3>lokální proměnná (scope)</h3>
+<pre><code>function test() {
+  let uvnitr = 5;
+}
+
+console.log(uvnitr); // CHYBA – venku neexistuje</code></pre>
+  <p>Proměnná vytvořená uvnitř <code>{ }</code> (funkce, if, cyklu) existuje <b>jen uvnitř</b>. Když ji potřebuješ venku, vytvoř ji venku.</p>
+</div>
+
+<!-- ===================== 9 ===================== -->
+<h2 class="chapter" id="pole">9. Pole (array)</h2>
+
+<div class="item">
+  <h3>[ ] vytvoření a index</h3>
+<pre><code>let ovoce = ["jablko", "banán", "hruška"];
+
+console.log(ovoce[0]); // jablko
+console.log(ovoce[2]); // hruška
+ovoce[1] = "kiwi";     // změna prvku</code></pre>
+  <p>Pole je seznam hodnot. Prvky se počítají od <b>0</b>, ne od 1. K prvku se dostaneš přes <code>pole[index]</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.length</h3>
+<pre><code>let ovoce = ["jablko", "banán", "hruška"];
+console.log(ovoce.length);              // 3
+console.log(ovoce[ovoce.length - 1]);   // hruška (poslední)</code></pre>
+  <p>Počet prvků v poli. Poslední prvek je vždy na indexu <code>length - 1</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.push()</h3>
+<pre><code>let ovoce = ["jablko"];
+ovoce.push("banán");
+// ["jablko", "banán"]</code></pre>
+  <p>Přidá prvek <b>na konec</b>.</p>
+</div>
+
+<div class="item">
+  <h3>.pop()</h3>
+<pre><code>let ovoce = ["jablko", "banán"];
+let posledni = ovoce.pop();
+// ovoce: ["jablko"], posledni: "banán"</code></pre>
+  <p>Odebere <b>poslední</b> prvek a vrátí ho.</p>
+</div>
+
+<div class="item">
+  <h3>.unshift()</h3>
+<pre><code>let ovoce = ["banán"];
+ovoce.unshift("jablko");
+// ["jablko", "banán"]</code></pre>
+  <p>Přidá prvek <b>na začátek</b>.</p>
+</div>
+
+<div class="item">
+  <h3>.shift()</h3>
+<pre><code>let ovoce = ["jablko", "banán"];
+ovoce.shift();
+// ["banán"]</code></pre>
+  <p>Odebere <b>první</b> prvek.</p>
+</div>
+
+<div class="item">
+  <h3>.splice()</h3>
+<pre><code>let cisla = [10, 20, 30, 40];
+cisla.splice(1, 2);
+// [10, 40]  (od indexu 1 smazal 2 prvky)</code></pre>
+  <p>Smaže prvky uprostřed pole: <code>splice(odKterého, kolik)</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.includes()</h3>
+<pre><code>let ovoce = ["jablko", "banán"];
+ovoce.includes("banán");  // true
+ovoce.includes("kiwi");   // false</code></pre>
+  <p>Zjistí, jestli pole obsahuje danou hodnotu.</p>
+</div>
+
+<div class="item">
+  <h3>.indexOf()</h3>
+<pre><code>let ovoce = ["jablko", "banán"];
+ovoce.indexOf("banán");  // 1
+ovoce.indexOf("kiwi");   // -1 (není tam)</code></pre>
+  <p>Vrátí index (pozici) prvku. Když tam není, vrátí <code>-1</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.join()</h3>
+<pre><code>let slova = ["Ahoj", "jak", "se", "máš"];
+slova.join(" ");   // "Ahoj jak se máš"
+slova.join(", ");  // "Ahoj, jak, se, máš"</code></pre>
+  <p>Spojí pole do jednoho textu. Do závorky dáš, čím se mají prvky oddělit.</p>
+</div>
+
+<div class="item">
+  <h3>.forEach()</h3>
+<pre><code>let ovoce = ["jablko", "banán"];
+
+ovoce.forEach((kus, index) =&gt; {
+  console.log(index, kus);
+});
+// 0 jablko
+// 1 banán</code></pre>
+  <p>Provede funkci pro každý prvek pole. Podobné jako <code>for...of</code>, ale máš k dispozici i index.</p>
+</div>
+
+<div class="item">
+  <h3>.map()</h3>
+<pre><code>let cisla = [1, 2, 3];
+let dvojnasobek = cisla.map(x =&gt; x * 2);
+// [2, 4, 6]</code></pre>
+  <p>Vytvoří <b>nové pole</b>, kde každý prvek nějak upraví. Původní pole zůstane stejné.</p>
+</div>
+
+<div class="item">
+  <h3>.filter()</h3>
+<pre><code>let cisla = [5, 12, 8, 20];
+let velka = cisla.filter(x =&gt; x &gt; 10);
+// [12, 20]</code></pre>
+  <p>Vytvoří <b>nové pole</b> jen s prvky, které splní podmínku.</p>
+</div>
+
+<div class="item">
+  <h3>.find()</h3>
+<pre><code>let cisla = [5, 12, 8, 20];
+let prvniVelke = cisla.find(x =&gt; x &gt; 10);
+// 12</code></pre>
+  <p>Vrátí <b>první</b> prvek, který splní podmínku. Když žádný, vrátí <code>undefined</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.sort()</h3>
+<pre><code>let jmena = ["Petr", "Adam", "Eva"];
+jmena.sort();
+// ["Adam", "Eva", "Petr"]
+
+let cisla = [10, 2, 33];
+cisla.sort((a, b) =&gt; a - b);
+// [2, 10, 33]</code></pre>
+  <p>Seřadí pole. U <b>čísel</b> musíš přidat <code>(a, b) =&gt; a - b</code>, jinak je řadí jako text (10 by bylo před 2). Pro sestupné pořadí dej <code>b - a</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.reverse()</h3>
+<pre><code>let cisla = [1, 2, 3];
+cisla.reverse();
+// [3, 2, 1]</code></pre>
+  <p>Otočí pořadí prvků.</p>
+</div>
+
+<!-- ===================== 10 ===================== -->
+<h2 class="chapter" id="stringy">10. Texty (stringy)</h2>
+
+<div class="item">
+  <h3>` ${ } ` (template literal)</h3>
+<pre><code>let jmeno = "Adam";
+let vek = 17;
+
+let text = `Ahoj, jsem ${jmeno} a je mi ${vek}.`;
+// "Ahoj, jsem Adam a je mi 17."</code></pre>
+  <p>Text ve zpětných uvozovkách <code>` `</code> (na klávesnici vlevo nahoře / AltGr + ý). Proměnné vložíš přes <code>${ }</code>. Je to přehlednější než spojovat přes <code>+</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.length</h3>
+<pre><code>"Ahoj".length   // 4</code></pre>
+  <p>Počet znaků v textu (i mezery se počítají).</p>
+</div>
+
+<div class="item">
+  <h3>[index]</h3>
+<pre><code>let slovo = "Ahoj";
+slovo[0]   // "A"
+slovo[3]   // "j"</code></pre>
+  <p>Vrátí jeden znak na dané pozici. Počítá se od 0.</p>
+</div>
+
+<div class="item">
+  <h3>.toUpperCase() / .toLowerCase()</h3>
+<pre><code>"Ahoj".toUpperCase()   // "AHOJ"
+"Ahoj".toLowerCase()   // "ahoj"</code></pre>
+  <p>Převede text na velká / malá písmena. Hodí se při porovnávání vstupu od uživatele.</p>
+</div>
+
+<div class="item">
+  <h3>.trim()</h3>
+<pre><code>"   ahoj   ".trim()   // "ahoj"</code></pre>
+  <p>Odstraní mezery na začátku a na konci.</p>
+</div>
+
+<div class="item">
+  <h3>.includes()</h3>
+<pre><code>"Ahoj světe".includes("svět")   // true</code></pre>
+  <p>Zjistí, jestli text obsahuje jiný text. Rozlišuje velká a malá písmena.</p>
+</div>
+
+<div class="item">
+  <h3>.startsWith() / .endsWith()</h3>
+<pre><code>"obrazek.png".endsWith(".png")   // true
+"https://web.cz".startsWith("https")   // true</code></pre>
+  <p>Zjistí, jestli text začíná / končí daným textem.</p>
+</div>
+
+<div class="item">
+  <h3>.indexOf()</h3>
+<pre><code>"Ahoj světe".indexOf("světe")   // 5
+"Ahoj".indexOf("x")             // -1</code></pre>
+  <p>Vrátí pozici, kde se text nachází. Když tam není, vrátí <code>-1</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.slice()</h3>
+<pre><code>let text = "JavaScript";
+text.slice(0, 4)   // "Java"
+text.slice(4)      // "Script"
+text.slice(-3)     // "ipt" (poslední 3)</code></pre>
+  <p>Vyřízne kus textu: <code>slice(od, do)</code>, přičemž znak na pozici „do“ už tam není. Funguje to stejně i u polí.</p>
+</div>
+
+<div class="item">
+  <h3>.split()</h3>
+<pre><code>"jablko,banán,kiwi".split(",")
+// ["jablko", "banán", "kiwi"]
+
+"Ahoj".split("")
+// ["A", "h", "o", "j"]</code></pre>
+  <p>Rozdělí text na <b>pole</b> podle znaku, který zadáš. Opak <code>join()</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.replace() / .replaceAll()</h3>
+<pre><code>"a-b-c".replace("-", "+")      // "a+b-c" (jen první)
+"a-b-c".replaceAll("-", "+")   // "a+b+c" (všechny)</code></pre>
+  <p>Nahradí část textu jiným textem.</p>
+</div>
+
+<div class="item">
+  <h3>.repeat()</h3>
+<pre><code>"ha".repeat(3)   // "hahaha"</code></pre>
+  <p>Zopakuje text tolikrát, kolik zadáš.</p>
+</div>
+
+<!-- ===================== 11 ===================== -->
+<h2 class="chapter" id="cisla">11. Čísla a Math</h2>
+
+<div class="item">
+  <h3>Number()</h3>
+<pre><code>Number("42")     // 42
+Number("3.5")    // 3.5
+Number("ahoj")   // NaN</code></pre>
+  <p>Převede text na číslo. Hodí se po <code>prompt()</code> nebo u <code>input.value</code>, které vrací text.</p>
+</div>
+
+<div class="item">
+  <h3>parseInt()</h3>
+<pre><code>parseInt("42")      // 42
+parseInt("3.9")     // 3
+parseInt("15px")    // 15</code></pre>
+  <p>Převede text na <b>celé</b> číslo. Desetinnou část utne a zvládne i text, který končí písmeny.</p>
+</div>
+
+<div class="item">
+  <h3>parseFloat()</h3>
+<pre><code>parseFloat("3.75")   // 3.75</code></pre>
+  <p>Převede text na <b>desetinné</b> číslo.</p>
+</div>
+
+<div class="item">
+  <h3>String() / .toString()</h3>
+<pre><code>String(42)        // "42"
+(42).toString()   // "42"</code></pre>
+  <p>Převede číslo na text.</p>
+</div>
+
+<div class="item">
+  <h3>.toFixed()</h3>
+<pre><code>let cena = 19.98765;
+cena.toFixed(2)   // "19.99"</code></pre>
+  <p>Zaokrouhlí na daný počet desetinných míst. Vrací <b>text</b>.</p>
+</div>
+
+<div class="item">
+  <h3>isNaN()</h3>
+<pre><code>isNaN("ahoj")   // true  (není číslo)
+isNaN("42")     // false (je číslo)</code></pre>
+  <p>Zkontroluje, jestli hodnota <b>není</b> číslo. Hodí se na kontrolu vstupu.</p>
+</div>
+
+<div class="item">
+  <h3>Math.round() / Math.floor() / Math.ceil()</h3>
+<pre><code>Math.round(4.5)   // 5  (normálně zaokrouhlí)
+Math.floor(4.9)   // 4  (vždy dolů)
+Math.ceil(4.1)    // 5  (vždy nahoru)</code></pre>
+  <p>Zaokrouhlení na celé číslo.</p>
+</div>
+
+<div class="item">
+  <h3>Math.random()</h3>
+<pre><code>Math.random()   // např. 0.7312... (0 až 0.999...)
+
+// náhodné celé číslo od 1 do 6 (kostka):
+let kostka = Math.floor(Math.random() * 6) + 1;</code></pre>
+  <p>Vrátí náhodné číslo od 0 do 1. Pro náhodné celé číslo od 1 do N použij vzorec <code>Math.floor(Math.random() * N) + 1</code>.</p>
+</div>
+
+<div class="item">
+  <h3>Math.max() / Math.min()</h3>
+<pre><code>Math.max(3, 9, 1)   // 9
+Math.min(3, 9, 1)   // 1</code></pre>
+  <p>Největší / nejmenší číslo ze zadaných.</p>
+</div>
+
+<div class="item">
+  <h3>Math.abs() / Math.sqrt() / Math.PI</h3>
+<pre><code>Math.abs(-7)    // 7     (absolutní hodnota)
+Math.sqrt(16)   // 4     (odmocnina)
+Math.PI         // 3.14159...</code></pre>
+  <p>Další užitečné matematické funkce.</p>
+</div>
+
+<!-- ===================== 12 ===================== -->
+<h2 class="chapter" id="objekty">12. Objekty</h2>
+
+<div class="item">
+  <h3>{ } vytvoření</h3>
+<pre><code>let hrac = {
+  jmeno: "Adam",
+  hp: 100,
+  zivy: true
+};</code></pre>
+  <p>Objekt drží víc hodnot pod názvy (<b>klíč: hodnota</b>). Páry oddělíš čárkou.</p>
+</div>
+
+<div class="item">
+  <h3>.klíč a ["klíč"]</h3>
+<pre><code>hrac.jmeno        // "Adam"
+hrac["hp"]        // 100
+
+let co = "jmeno";
+hrac[co]          // "Adam"</code></pre>
+  <p>K hodnotě se dostaneš přes tečku. Hranaté závorky použiješ, když máš název klíče v proměnné.</p>
+</div>
+
+<div class="item">
+  <h3>změna a přidání</h3>
+<pre><code>hrac.hp = 80;        // změna
+hrac.level = 5;      // přidání nového klíče</code></pre>
+  <p>Hodnotu změníš nebo přidáš normálním přiřazením.</p>
+</div>
+
+<div class="item">
+  <h3>delete</h3>
+<pre><code>delete hrac.level;</code></pre>
+  <p>Smaže klíč z objektu.</p>
+</div>
+
+<div class="item">
+  <h3>metoda (funkce v objektu)</h3>
+<pre><code>let hrac = {
+  jmeno: "Adam",
+  pozdrav() {
+    console.log("Ahoj, jsem " + this.jmeno);
+  }
+};
+
+hrac.pozdrav(); // Ahoj, jsem Adam</code></pre>
+  <p>Objekt může mít i funkce. <code>this</code> uvnitř znamená „tenhle objekt“.</p>
+</div>
+
+<div class="item">
+  <h3>pole objektů</h3>
+<pre><code>let hraci = [
+  { jmeno: "Adam", hp: 100 },
+  { jmeno: "Eva",  hp: 70 }
+];
+
+console.log(hraci[1].jmeno); // Eva</code></pre>
+  <p>Hodně častá kombinace, třeba seznam hráčů, produktů nebo položek.</p>
+</div>
+
+<div class="item">
+  <h3>Object.keys() / Object.values()</h3>
+<pre><code>Object.keys(hrac)     // ["jmeno", "hp"]
+Object.values(hrac)   // ["Adam", 100]</code></pre>
+  <p>Vrátí pole všech klíčů / hodnot objektu.</p>
+</div>
+
+<!-- ===================== 13 ===================== -->
+<h2 class="chapter" id="dom">13. DOM (práce s HTML)</h2>
+
+<div class="item">
+  <h3>document.getElementById()</h3>
+<pre><code>&lt;p id="nadpis"&gt;Ahoj&lt;/p&gt;
+
+&lt;script&gt;
+  let el = document.getElementById("nadpis");
+&lt;/script&gt;</code></pre>
+  <p>Najde HTML prvek podle <code>id</code>. Do závorky píšeš id <b>bez</b> mřížky <code>#</code>.</p>
+</div>
+
+<div class="item">
+  <h3>document.querySelector()</h3>
+<pre><code>document.querySelector("#nadpis")   // podle id
+document.querySelector(".tlacitko") // podle třídy (první)
+document.querySelector("p")         // první &lt;p&gt;</code></pre>
+  <p>Najde <b>první</b> prvek podle CSS selektoru. Id s <code>#</code>, třída s tečkou <code>.</code>.</p>
+</div>
+
+<div class="item">
+  <h3>document.querySelectorAll()</h3>
+<pre><code>let polozky = document.querySelectorAll(".polozka");
+
+polozky.forEach(p =&gt; {
+  p.style.color = "red";
+});</code></pre>
+  <p>Najde <b>všechny</b> prvky, které sedí. Vrátí seznam, který projdeš přes <code>forEach</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.textContent</h3>
+<pre><code>let el = document.getElementById("nadpis");
+el.textContent = "Nový text";</code></pre>
+  <p>Přečte nebo změní <b>text</b> uvnitř prvku.</p>
+</div>
+
+<div class="item">
+  <h3>.innerHTML</h3>
+<pre><code>el.innerHTML = "&lt;b&gt;Tučný&lt;/b&gt; text";</code></pre>
+  <p>Jako <code>textContent</code>, ale umí vložit i <b>HTML tagy</b>. Nevkládej tak text od uživatele, protože by mohl vložit vlastní kód (XSS).</p>
+</div>
+
+<div class="item">
+  <h3>.value</h3>
+<pre><code>&lt;input id="jmeno" type="text"&gt;
+
+&lt;script&gt;
+  let text = document.getElementById("jmeno").value;
+&lt;/script&gt;</code></pre>
+  <p>Přečte nebo nastaví, co je napsané v <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code> nebo <code>&lt;select&gt;</code>. Vrací vždy <b>text</b>, takže čísla převeď přes <code>Number()</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.style</h3>
+<pre><code>el.style.color = "red";
+el.style.backgroundColor = "black";
+el.style.fontSize = "20px";
+el.style.display = "none";   // schová prvek</code></pre>
+  <p>Změní CSS styl prvku. CSS vlastnosti s pomlčkou se píšou camelCase: <code>background-color</code> → <code>backgroundColor</code>.</p>
+</div>
+
+<div class="item">
+  <h3>.classList</h3>
+<pre><code>el.classList.add("aktivni");      // přidá třídu
+el.classList.remove("aktivni");   // odebere třídu
+el.classList.toggle("aktivni");   // přepne (přidá/odebere)
+el.classList.contains("aktivni"); // true / false</code></pre>
+  <p>Práce s CSS třídami. Lepší než <code>.style</code>, protože styly necháš v CSS a v JS jen přepínáš třídy.</p>
+</div>
+
+<div class="item">
+  <h3>.setAttribute() / .getAttribute()</h3>
+<pre><code>let obrazek = document.querySelector("img");
+obrazek.setAttribute("src", "kocka.png");
+obrazek.getAttribute("src");   // "kocka.png"
+
+// kratší verze:
+obrazek.src = "pes.png";</code></pre>
+  <p>Změní nebo přečte atribut HTML prvku (<code>src</code>, <code>href</code>, <code>alt</code>…).</p>
+</div>
+
+<div class="item">
+  <h3>document.createElement() + .appendChild()</h3>
+<pre><code>let seznam = document.getElementById("seznam");
+
+let li = document.createElement("li");
+li.textContent = "Nová položka";
+seznam.appendChild(li);</code></pre>
+  <p>Vytvoří nový HTML prvek a vloží ho na konec jiného prvku. Postup: vytvořit → nastavit text → vložit.</p>
+</div>
+
+<div class="item">
+  <h3>.remove()</h3>
+<pre><code>document.getElementById("reklama").remove();</code></pre>
+  <p>Smaže prvek ze stránky.</p>
+</div>
+
+<!-- ===================== 14 ===================== -->
+<h2 class="chapter" id="udalosti">14. Události</h2>
+
+<div class="item">
+  <h3>onclick (v HTML)</h3>
+<pre><code>&lt;button onclick="pozdrav()"&gt;Klikni&lt;/button&gt;
+
+&lt;script&gt;
+  function pozdrav() {
+    alert("Ahoj!");
+  }
+&lt;/script&gt;</code></pre>
+  <p>Nejjednodušší způsob: funkci zavoláš přímo z HTML atributu. Funguje, ale lepší je <code>addEventListener</code>.</p>
+</div>
+
+<div class="item">
+  <h3>addEventListener("click")</h3>
+<pre><code>&lt;button id="btn"&gt;Klikni&lt;/button&gt;
+
+&lt;script&gt;
+  let btn = document.getElementById("btn");
+
+  btn.addEventListener("click", () =&gt; {
+    alert("Kliknuto!");
+  });
+&lt;/script&gt;</code></pre>
+  <p>Řekne prvku: „když se stane <b>tohle</b>, spusť <b>tuhle funkci</b>“. Doporučený způsob.</p>
+</div>
+
+<div class="item">
+  <h3>"input"</h3>
+<pre><code>let pole = document.getElementById("jmeno");
+
+pole.addEventListener("input", () =&gt; {
+  console.log(pole.value);
+});</code></pre>
+  <p>Spustí se <b>při každém napsaném znaku</b> v inputu.</p>
+</div>
+
+<div class="item">
+  <h3>"change"</h3>
+<pre><code>let vyber = document.getElementById("barva");
+
+vyber.addEventListener("change", () =&gt; {
+  console.log("Vybráno:", vyber.value);
+});</code></pre>
+  <p>Spustí se, když se hodnota <b>změní a potvrdí</b> (u <code>&lt;select&gt;</code>, checkboxu, nebo když opustíš input).</p>
+</div>
+
+<div class="item">
+  <h3>"submit" + preventDefault()</h3>
+<pre><code>let form = document.getElementById("formular");
+
+form.addEventListener("submit", (e) =&gt; {
+  e.preventDefault();   // zabrání obnovení stránky
+  console.log("Odesláno");
+});</code></pre>
+  <p>Spustí se při odeslání formuláře. <code>preventDefault()</code> zastaví výchozí chování (obnovení stránky).</p>
+</div>
+
+<div class="item">
+  <h3>"keydown" + e.key</h3>
+<pre><code>document.addEventListener("keydown", (e) =&gt; {
+  console.log(e.key);
+
+  if (e.key === "ArrowUp") {
+    console.log("Šipka nahoru");
+  }
+});</code></pre>
+  <p>Spustí se při stisku klávesy. <code>e.key</code> řekne, jaká to byla: <code>"a"</code>, <code>"Enter"</code>, <code>" "</code> (mezerník), <code>"ArrowLeft"</code>… Hodí se do her.</p>
+</div>
+
+<div class="item">
+  <h3>e.target</h3>
+<pre><code>document.querySelectorAll("button").forEach(b =&gt; {
+  b.addEventListener("click", (e) =&gt; {
+    console.log(e.target.textContent);
+  });
+});</code></pre>
+  <p><code>e.target</code> je prvek, na kterém se událost stala (třeba to tlačítko, na které jsi klikl).</p>
+</div>
+
+<div class="item">
+  <h3>další časté události</h3>
+<pre><code>"click"       // kliknutí
+"dblclick"    // dvojklik
+"mouseover"   // najetí myší
+"mouseout"    // odjetí myší
+"keydown"     // stisk klávesy
+"keyup"       // puštění klávesy
+"input"       // psaní do inputu
+"change"      // změna hodnoty
+"submit"      // odeslání formuláře
+"load"        // načtení stránky/obrázku</code></pre>
+  <p>Přehled názvů, které dáváš do <code>addEventListener("...")</code>.</p>
+</div>
+
+<!-- ===================== 15 ===================== -->
+<h2 class="chapter advanced" id="pokrocile">15. Pokročilé</h2>
+
+<div class="item">
+  <h3>setTimeout()</h3>
+<pre><code>setTimeout(() =&gt; {
+  console.log("Uběhly 2 sekundy");
+}, 2000);</code></pre>
+  <p>Spustí kód <b>jednou</b> po čase v milisekundách (1000 ms = 1 s).</p>
+</div>
+
+<div class="item">
+  <h3>setInterval() / clearInterval()</h3>
+<pre><code>let cas = 0;
+
+let odpocet = setInterval(() =&gt; {
+  cas++;
+  console.log(cas);
+  if (cas === 5) clearInterval(odpocet); // zastaví
+}, 1000);</code></pre>
+  <p>Spouští kód <b>opakovaně</b> v intervalu. <code>clearInterval</code> ho zastaví.</p>
+</div>
+
+<div class="item">
+  <h3>localStorage</h3>
+<pre><code>localStorage.setItem("skore", 150);       // uloží
+let s = localStorage.getItem("skore");    // "150" (text!)
+localStorage.removeItem("skore");         // smaže</code></pre>
+  <p>Uloží data v prohlížeči, takže zůstanou i po zavření stránky. Ukládá jen <b>text</b>, pole a objekty ukládej přes JSON (viz níže).</p>
+</div>
+
+<div class="item">
+  <h3>JSON.stringify() / JSON.parse()</h3>
+<pre><code>let hrac = { jmeno: "Adam", hp: 100 };
+
+let text = JSON.stringify(hrac);
+// '{"jmeno":"Adam","hp":100}'
+
+let zpet = JSON.parse(text);
+// zase objekt
+
+// uložení objektu do localStorage:
+localStorage.setItem("hrac", JSON.stringify(hrac));
+let nacteny = JSON.parse(localStorage.getItem("hrac"));</code></pre>
+  <p><code>stringify</code> převede objekt/pole na text, <code>parse</code> převede text zpátky na objekt.</p>
+</div>
+
+<div class="item">
+  <h3>... (spread)</h3>
+<pre><code>let a = [1, 2];
+let b = [...a, 3, 4];   // [1, 2, 3, 4]
+
+let hrac = { jmeno: "Adam" };
+let kopie = { ...hrac, hp: 100 };
+// { jmeno: "Adam", hp: 100 }</code></pre>
+  <p>„Rozbalí“ pole nebo objekt. Hodí se na kopírování a spojování.</p>
+</div>
+
+<div class="item">
+  <h3>destrukturace</h3>
+<pre><code>let hrac = { jmeno: "Adam", hp: 100 };
+let { jmeno, hp } = hrac;
+// jmeno = "Adam", hp = 100
+
+let [prvni, druhy] = ["a", "b"];
+// prvni = "a", druhy = "b"</code></pre>
+  <p>Vytáhne hodnoty z objektu/pole rovnou do proměnných.</p>
+</div>
+
+<div class="item">
+  <h3>try / catch</h3>
+<pre><code>try {
+  let data = JSON.parse("tohle není JSON");
+} catch (chyba) {
+  console.log("Něco se pokazilo:", chyba.message);
+}</code></pre>
+  <p>Zkusí provést kód v <code>try</code>. Když spadne na chybě, stránka nespadne, ale provede se <code>catch</code>.</p>
+</div>
+
+<div class="item">
+  <h3>class</h3>
+<pre><code>class Hrac {
+  constructor(jmeno, hp) {
+    this.jmeno = jmeno;
+    this.hp = hp;
+  }
+
+  zasah(dmg) {
+    this.hp -= dmg;
+  }
+}
+
+let h = new Hrac("Adam", 100);
+h.zasah(30);
+console.log(h.hp); // 70</code></pre>
+  <p>Šablona pro vytváření objektů stejného typu. <code>constructor</code> se spustí při <code>new</code>. Hodí se do her (hráči, nepřátelé, předměty).</p>
+</div>
+
+<div class="item">
+  <h3>fetch + async / await</h3>
+<pre><code>async function nactiData() {
+  let odpoved = await fetch("https://api.example.com/data");
+  let data = await odpoved.json();
+  console.log(data);
+}
+
+nactiData();</code></pre>
+  <p><code>fetch</code> stáhne data z internetu (API). Trvá to chvíli, proto se používá <code>await</code> (počkej na výsledek). <code>await</code> jde použít jen uvnitř <code>async</code> funkce.</p>
+</div>
+
+<!-- ===================== 16 ===================== -->
+<h2 class="chapter errors" id="chyby">16. Chybové hlášky (z konzole)</h2>
+
+<div class="item">
+  <h3>ReferenceError: x is not defined</h3>
+<pre><code>console.log(skore); // proměnná neexistuje</code></pre>
+  <p>Používáš proměnnou nebo funkci, která neexistuje. Zkontroluj <b>překlep</b>, velká/malá písmena, nebo jestli není vytvořená uvnitř jiných <code>{ }</code>.</p>
+</div>
+
+<div class="item">
+  <h3>TypeError: Cannot read properties of null</h3>
+<pre><code>document.getElementById("spatneId").textContent = "x";</code></pre>
+  <p>JS nenašel HTML prvek. Buď máš špatné <b>id</b>, nebo je <code>&lt;script&gt;</code> nahoře v <code>&lt;head&gt;</code> a stránka ještě není načtená. Dej script na konec <code>&lt;body&gt;</code>.</p>
+</div>
+
+<div class="item">
+  <h3>TypeError: x is not a function</h3>
+<pre><code>let a = 5;
+a(); // 5 není funkce</code></pre>
+  <p>Voláš <code>()</code> na něčem, co není funkce. Často překlep v názvu metody (např. <code>.lenght()</code>, <code>.ToUpperCase()</code>).</p>
+</div>
+
+<div class="item">
+  <h3>TypeError: Assignment to constant variable</h3>
+<pre><code>const x = 5;
+x = 6;</code></pre>
+  <p>Snažíš se změnit <code>const</code>. Změň ji na <code>let</code>.</p>
+</div>
+
+<div class="item">
+  <h3>SyntaxError: Unexpected token</h3>
+<pre><code>if (x &gt; 5 {   // chybí )
+  ...
+}</code></pre>
+  <p>Chyba v zápisu: chybí nebo přebývá závorka, uvozovka nebo čárka. Koukni na řádek, který konzole ukáže, a na řádek nad ním.</p>
+</div>
+
+<div class="item">
+  <h3>NaN nebo undefined ve výsledku</h3>
+<pre><code>"10" + 5            // "105" → zapomněl jsi Number()
+Number("ahoj") * 2  // NaN
+pole[10]            // undefined → index mimo pole</code></pre>
+  <p>Nejsou to chyby, ale divné výsledky. Většinou počítáš s textem místo čísla, nebo saháš na něco, co neexistuje. Pomůže <code>console.log()</code> a <code>typeof</code>.</p>
+</div>
+
+</main>
+</body>
+</html>
