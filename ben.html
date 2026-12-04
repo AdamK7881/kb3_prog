@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kalkulača</title>
+</head>
+<body>
+    <h1>kalkulača</h1>
+    <div id="vysledek"></div>
+ 
+    <script>
+        let cislo1 = Number(prompt("Zadej číslo1 :"));
+        let cislo2 = Number(prompt("Zadej číslo2 :"));
+        let cislo3 = Number(prompt("Zadej číslo3 :"));
+
+        let vystup;
+
+        if (cislo2==cislo1==cislo3)
+            vystup ="všechny čísla jsou stejný a to je: "+ cislo1;
+
+       // if (cislo2==cislo1||cislo2==cislo3||cislo3==cislo1)
+       //     
+       //     vystup ="2 veké čísla jsou stejné"
+        
+        
+        if (cislo1>=cislo2&&cislo1>=cislo3)
+            vystup = cislo1
+
+        
+
+
+        if (cislo2>=cislo1&&cislo2>=cislo3)
+            vystup = cislo2
+
+
+
+
+
+        if (cislo3>=cislo2&&cislo3>=cislo1)
+            vystup = cislo3
+
+
+
+
+
+
+    //    } else {
+    //        pomer = "error"
+    //    }
+
+
+
+ 
+        document.getElementById("vysledek").innerHTML
+            = "největší:" + vystup;
+
+
+ 
+    </script>
+</body>
+</html>
+ 
